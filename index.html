@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>جولة فيلا الوكرة</title>
+<meta name="description" content="جولة 360 درجة في لاندسكيب فيلا الوكرة">
+<meta property="og:title" content="جولة فيلا الوكرة">
+<meta property="og:description" content="جولة 360 درجة حوالين الفيلا">
+<link rel="icon" href="logo.png">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=El+Messiri:wght@500;600&family=IBM+Plex+Sans+Arabic:wght@400;500&display=swap">
+<style>
+:root{--stone:#f3eadb;--ink:#231d20;--dusk:#2b2a45;--lamp:#ffc46b;--line:rgba(35,29,32,.16)}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;overflow:hidden;background:var(--dusk);color:var(--ink);color-scheme:light;font:400 16px/1.5 "IBM Plex Sans Arabic",system-ui,sans-serif}
+h1,h2{font-family:"El Messiri","IBM Plex Sans Arabic",serif;font-weight:600;line-height:1.15;margin:0;text-wrap:balance}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;padding:0}
+:focus-visible{outline:3px solid var(--lamp);outline-offset:2px}
+[hidden]{display:none!important}
+#gl,#hot{position:fixed;inset:0;width:100%;height:100%}
+#gl{touch-action:none;cursor:grab}#gl:active{cursor:grabbing}
+#hot{pointer-events:none;overflow:hidden}
+#hot g{pointer-events:auto;cursor:pointer}
+#hot .f{fill:var(--stone);stroke:rgba(35,29,32,.55);stroke-width:1.2;stroke-linejoin:round}
+#hot .r{fill:rgba(35,29,32,.28);stroke:var(--stone);stroke-width:2}
+#hot g:hover .f,#hot g:focus .f{fill:var(--lamp)}#hot g:hover .r,#hot g:focus .r{stroke:var(--lamp)}#hot g:focus{outline:none}
+#hot .h{fill:transparent}
+#hot text{font:500 15px "IBM Plex Sans Arabic",system-ui,sans-serif;fill:#fff;stroke:rgba(30,24,34,.8);stroke-width:4px;paint-order:stroke;text-anchor:middle;stroke-linejoin:round}
+.side{position:fixed;top:50%;transform:translateY(-50%);display:grid;gap:8px;direction:ltr;max-width:44vw}
+#eL{left:12px;justify-items:start}#eR{right:12px;justify-items:end}
+.side button{display:flex;align-items:center;gap:6px;height:44px;padding:0 12px 0 8px;font-weight:500;font-size:15px;max-width:100%;white-space:nowrap}#eR button{flex-direction:row-reverse;padding:0 8px 0 12px}#eR svg{transform:scaleX(-1)}.side button:hover{background:var(--lamp)}
+.side span{overflow:hidden;text-overflow:ellipsis}
+.plate{background:var(--stone);border-radius:4px;box-shadow:0 6px 24px rgba(20,14,28,.35)}
+#brand{position:fixed;top:16px;inset-inline-start:16px;padding:10px 14px}
+#brand img{display:block;height:74px;width:auto}
+#tools{position:fixed;top:16px;inset-inline-end:16px;display:flex;overflow:hidden}
+#tools button{min-width:46px;height:46px;padding:0 12px;display:grid;place-items:center;border-inline-start:1px solid var(--line)}
+#tools button:first-child{border:0}#tools button:hover,#bar button:hover,.x:hover{background:var(--lamp)}#tools button[aria-pressed=true]{background:var(--ink);color:var(--stone)}
+svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;display:block}
+#bar{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);display:grid;grid-template-columns:54px minmax(0,1fr) 54px;width:min(420px,calc(100vw - 32px));overflow:hidden}
+#bar button{display:grid;place-items:center;height:62px}
+#here{display:block!important;text-align:center;padding:6px 10px;border-inline:1px solid var(--line)}
+#here h2{font-size:20px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#here span{font-size:13px;display:block;opacity:.75;line-height:1.3}
+#map{position:fixed;bottom:20px;inset-inline-start:16px;width:clamp(210px,22vw,300px);padding:6px;transition:width .25s}
+#map.big{width:min(860px,calc(100vw - 32px),calc((100vh - 60px)*1.33));z-index:6}
+#map>div{position:relative;direction:ltr}#map img{display:block;width:100%;border-radius:2px}#ms{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+#map circle.d{fill:var(--stone);stroke:var(--ink);stroke-width:.45;cursor:pointer}#map circle.d:hover{fill:var(--lamp)}#map circle.on{fill:var(--lamp)}
+#map circle.t{fill:transparent;cursor:pointer}
+#grow{position:absolute;top:6px;right:6px;width:44px;height:44px;display:grid;place-items:center;background:var(--stone);border-radius:3px}
+#list{position:fixed;inset-block:0;inset-inline-end:0;width:min(440px,100vw);background:var(--stone);z-index:8;overflow-y:auto;padding:18px 18px 40px;box-shadow:0 0 50px rgba(20,14,28,.5)}
+#list header{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}#list header h2{font-size:26px}
+.x{width:44px;height:44px;display:grid;place-items:center;border-radius:3px}
+#list h3{font-size:16px;font-weight:500;margin:20px 0 8px}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.cards button{text-align:start;font-size:15px;line-height:1.3}.cards img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:3px;margin-bottom:5px;background:#cfc2ae}
+.cards button.on img{box-shadow:0 0 0 3px var(--lamp)}
+#intro{position:fixed;inset:0;z-index:10;display:grid;place-items:center;padding:16px;background:linear-gradient(rgba(43,42,69,.15),rgba(35,29,45,.55))}
+#intro .plate{padding:34px clamp(22px,6vw,56px) 30px;text-align:center;width:min(460px,100%)}
+#intro img{height:clamp(130px,24vh,190px);width:auto;max-width:100%}
+#intro h1{font-size:clamp(32px,6vw,42px);margin:18px 0 6px}#intro p{margin:0 0 20px}
+#go{background:var(--ink);color:var(--stone);height:52px;padding:0 34px;border-radius:3px;font-weight:500;font-size:18px}#go:hover{background:var(--dusk)}
+#wait{position:fixed;top:0;left:0;right:0;height:4px;z-index:9;pointer-events:none}#wait i{display:block;height:100%;width:0;background:var(--lamp);transition:width .2s}
+#err{position:fixed;inset:auto 16px 110px;z-index:11;text-align:center;padding:14px}
+@media(max-width:760px){#grow{display:none}.side button{height:40px;font-size:14px}.side{top:42%}#map:not(.big){width:132px;bottom:98px}#brand img{height:52px}#brand{padding:8px 10px}#bar{bottom:16px}#tools button{padding:0 10px}}
+@media(max-height:480px){#map:not(.big){width:150px;bottom:14px}#brand img{height:40px}#bar{bottom:10px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<canvas id="gl" tabindex="0" aria-label="صورة 360، اسحب للنظر حولك"></canvas>
+<svg id="hot" aria-label="الأسهم"></svg>
+<div id="eL" class="side"></div><div id="eR" class="side"></div>
+<div id="wait"><i></i></div>
+<div id="brand" class="plate"><img src="logo.png" alt="Alafkar Almobtkra"></div>
+<nav id="tools" class="plate">
+<button id="bList" aria-label="كل الأماكن"><svg class="i" viewBox="0 0 24 24"><rect x="3" y="4" width="7" height="7"/><rect x="14" y="4" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg></button>
+<button id="bSpin" aria-pressed="false" aria-label="لف تلقائي"><svg class="i" viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.6-5.9"/><path d="M20 3v5h-5"/></svg></button>
+<button id="bFull" aria-label="ملء الشاشة"><svg class="i" viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+<button id="bLang">English</button>
+</nav>
+<div id="map" class="plate"><div><img src="map.jpg" alt="مسقط الموقع العام"><svg id="ms" viewBox="0 0 98.2 73.6"></svg><button id="grow" aria-label="تكبير الخريطة"><svg class="i" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-7 7M10 20H4v-6M4 20l7-7"/></svg></button></div></div>
+<div id="bar" class="plate">
+<button id="prev" aria-label="المكان السابق"><svg class="i" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+<button id="here" aria-label="كل الأماكن"><h2 id="nm"></h2><span id="ct"></span></button>
+<button id="next" aria-label="المكان التالي"><svg class="i" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+</div>
+<aside id="list" hidden><header><h2 id="lt">كل الأماكن</h2><button class="x" id="close" aria-label="إغلاق"><svg class="i" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19"/></svg></button></header><div id="groups"></div></aside>
+<div id="intro"><div class="plate"><img src="logo.png" alt="Alafkar Almobtkra"><h1 id="t1">فيلا الوكرة</h1><p id="t2">جولة 360 في اللاندسكيب حوالين الفيلا كلها</p><button id="go">ابدأ الجولة</button></div></div>
+<div id="err" class="plate" hidden></div>
+<script src="thumbs.js"></script>
+<script src="data.js"></script>
+<script src="tour.js"></script>
+</body>
+</html>
